@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Videon — videoprodukcija iz Zagreba. Vjenčanja, događanja, reklame, glazbeni spotovi, dokumentarci i zračne snimke."
+    />
+    <title>Videon — Videoprodukcija</title>
+    <link rel="canonical" href="https://videon.hr/" />
+
+    <!-- Change the domain here and in sitemap.xml / robots.txt once the site is live. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Videon" />
+    <meta property="og:locale" content="hr_HR" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:title" content="Videon — Videoprodukcija iz Zagreba" />
+    <meta
+      property="og:description"
+      content="Vjenčanja, događanja, reklame, glazbeni spotovi, dokumentarci i zračne snimke. Pričamo vaše priče kroz sliku."
+    />
+    <meta property="og:url" content="https://videon.hr/" />
+    <meta property="og:image" content="https://videon.hr/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mladenci na krovu u zalazak sunca" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Videon",
+        "legalName": "Videon, obrt za videoprodukciju i usluge, vl. Kristijan Stević",
+        "description": "Videoprodukcija iz Zagreba: vjenčanja, događanja, reklame, glazbeni spotovi, dokumentarci i zračne snimke.",
+        "url": "https://videon.hr/",
+        "image": "https://videon.hr/images/og-image.jpg",
+        "email": "kristijans4@yahoo.com",
+        "telephone": "+385959081403",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Drage Gervaisa 24",
+          "postalCode": "10000",
+          "addressLocality": "Zagreb",
+          "addressCountry": "HR"
+        },
+        "areaServed": { "@type": "Country", "name": "Hrvatska" },
+        "knowsLanguage": ["hr", "en"]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Netlify detects forms by parsing deployed HTML, which never contains React-rendered
+         markup. This static twin is what registers the "contact" form at deploy time. -->
+    <form hidden name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact" />
+      <input type="hidden" name="subject" />
+      <input name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="text" name="service" />
+      <textarea name="message"></textarea>
+    </form>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

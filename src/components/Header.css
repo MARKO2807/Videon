@@ -1,0 +1,247 @@
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  height: var(--header-h);
+  transition: background 0.45s var(--ease-out), border-color 0.45s ease,
+    backdrop-filter 0.45s ease, box-shadow 0.45s ease;
+}
+
+.site-header--ghost {
+  background: 0 0;
+  border-bottom: 1px solid #0000;
+}
+
+.site-header--docked {
+  background: color-mix(in srgb, var(--void) 78%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgb(var(--neon-rgb) / 0.18);
+  box-shadow: 0 12px 40px #0000008c;
+}
+
+/* The hero no longer carries its own brand or side nav, so the header stays
+   visible at every width — it is the only navigation on the page. */
+.site-header--ghost {
+  background: color-mix(in srgb, var(--void) 80%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid rgb(var(--neon-rgb) / 0.16);
+  box-shadow: 0 10px 36px #0000006b;
+}
+
+/* Equal side tracks keep the centre nav pinned to the middle of the page, so it
+   cannot drift when the logo types or the CTA label changes length. */
+.site-header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0.65rem 1rem;
+}
+
+.site-header-logo-btn {
+  grid-column: 1;
+  justify-self: start;
+  background: 0 0;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.site-header-nav {
+  display: none;
+}
+
+.site-header-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header-link {
+  display: inline-block;
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: color 0.25s, text-shadow 0.25s, background 0.25s;
+}
+
+.site-header-link:hover {
+  color: var(--neon-bright);
+  text-shadow: 0 0 18px var(--glow);
+}
+
+.site-header-actions {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-header-hire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--on-neon);
+  background: linear-gradient(120deg, var(--neon), var(--neon-bright));
+  box-shadow: 0 0 24px rgb(var(--neon-rgb) / 0.35);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.25s;
+}
+
+/* Too wide to sit beside the logo, language switch and burger on a phone —
+   the mobile menu carries the same CTA. */
+@media (max-width: 599px) {
+  .site-header-hire {
+    display: none;
+  }
+}
+
+.site-header-hire:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 36px rgb(var(--neon-rgb) / 0.55);
+}
+
+.site-header-toggle {
+  width: 2.55rem;
+  height: 2.55rem;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--text);
+  background: rgb(var(--neon-rgb) / 0.04);
+  border: 1px solid rgb(var(--neon-rgb) / 0.35);
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+.site-header-toggle:hover {
+  color: var(--neon-bright);
+  border-color: var(--neon-bright);
+  box-shadow: 0 0 20px rgb(var(--neon-rgb) / 0.25);
+}
+
+.site-header-mobile {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: var(--header-h);
+  z-index: 190;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.32s var(--ease-out), transform 0.32s var(--ease-out), visibility 0.32s;
+  background: var(--void);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  box-shadow: inset 0 1px rgb(var(--neon-rgb) / 0.2), 0 -12px 48px #000000bf;
+}
+
+.site-header-mobile:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  background: radial-gradient(90% 55% at 50% 0, rgb(var(--neon-rgb) / 0.14), #0000 58%);
+}
+
+.site-header-mobile--open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.site-header-mobile-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1.35rem 1.15rem 2rem;
+  list-style: none;
+}
+
+.site-header-mobile-link {
+  display: block;
+  width: 100%;
+  padding: 1.05rem 1.15rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface-2) 92%, transparent);
+  border: 1px solid rgb(var(--neon-rgb) / 0.42);
+  cursor: pointer;
+  box-shadow: 0 4px 20px #00000073, inset 0 1px #ffffff0f;
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.3s ease,
+    transform 0.25s var(--ease-out), background 0.25s ease;
+}
+
+.site-header-mobile-link:hover {
+  color: var(--neon-bright);
+  border-color: var(--neon-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 0 32px rgb(var(--neon-rgb) / 0.22), 0 8px 28px #00000080;
+}
+
+.site-header-mobile-link--cta {
+  color: var(--on-neon);
+  background: linear-gradient(120deg, var(--neon), var(--neon-bright));
+  border-color: transparent;
+}
+
+.site-header-mobile-link--cta:hover {
+  color: var(--on-neon);
+}
+
+body.site-nav-open {
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .site-header-inner {
+    padding: 0.65rem 1.5rem;
+  }
+  .site-header-nav {
+    grid-column: 2;
+    justify-self: center;
+    display: flex;
+  }
+  .site-header-toggle,
+  .site-header-mobile {
+    display: none;
+  }
+}

@@ -1,0 +1,121 @@
+.skills {
+  position: relative;
+  background: var(--void);
+  padding: 3.5rem 1rem 4rem;
+}
+
+.skills:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(80% 50% at 50% 0, rgb(var(--neon-rgb) / 0.08), #0000 55%);
+}
+
+.skills-inner {
+  position: relative;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.skills-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  margin-top: 2rem;
+}
+
+.skills-row-track {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.2rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: border-color 0.35s ease, transform 0.45s var(--ease-out), box-shadow 0.45s ease;
+}
+
+.skill-card:hover {
+  border-color: rgb(var(--neon-rgb) / 0.45);
+  transform: translateY(-4px);
+  box-shadow: 0 0 36px rgb(var(--neon-rgb) / 0.12);
+}
+
+.skill-card-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--neon-bright);
+  background: rgb(var(--neon-rgb) / 0.08);
+  border: 1px solid rgb(var(--neon-rgb) / 0.22);
+  transition: box-shadow 0.35s, transform 0.35s;
+}
+
+.skill-card:hover .skill-card-icon {
+  transform: scale(1.06);
+  box-shadow: 0 0 22px rgb(var(--neon-rgb) / 0.25);
+}
+
+.skill-card-body {
+  min-width: 0;
+}
+
+.skill-card-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.skill-card-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .skills-row-track--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .skills-row-track--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .skills {
+    padding: 4.5rem 1.5rem 5rem;
+  }
+  .skills-rows {
+    gap: 1.5rem;
+    margin-top: 2.25rem;
+  }
+  .skills-row-track--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .skill-card {
+    padding: 1.3rem 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card,
+  .skill-card:hover {
+    transform: none;
+  }
+}

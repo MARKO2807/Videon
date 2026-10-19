@@ -1,0 +1,40 @@
+.section-title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.section-title-eyebrow {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--neon-bright);
+  text-shadow: 0 0 18px var(--glow);
+}
+
+.section-title-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4.2vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-shadow: 0 0 42px rgb(var(--neon-rgb) / 0.12), 0 0 80px rgb(var(--neon-rgb) / 0.06);
+}
+
+.section-title-sub {
+  max-width: 38rem;
+  margin: 0.7rem auto 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+@media (min-width: 900px) {
+  .section-title {
+    margin-bottom: 2.25rem;
+  }
+}

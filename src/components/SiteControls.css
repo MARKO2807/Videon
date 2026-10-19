@@ -1,0 +1,31 @@
+.site-controls-lang {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.site-controls-lang span {
+  color: var(--text-dim);
+}
+
+.site-controls-lang button {
+  background: 0 0;
+  border: none;
+  padding: 0.25rem 0.1rem;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 0.25s, text-shadow 0.25s;
+}
+
+.site-controls-lang button:hover {
+  color: var(--text);
+}
+
+.site-controls-lang button.is-active {
+  color: var(--neon-bright);
+  text-shadow: 0 0 16px var(--glow);
+}

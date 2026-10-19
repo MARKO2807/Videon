@@ -1,0 +1,55 @@
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.wordmark-bracket {
+  color: var(--neon-bright);
+  text-shadow: 0 0 14px var(--glow);
+}
+
+.wordmark-name {
+  position: relative;
+  display: inline-block;
+}
+
+.wordmark-ghost {
+  visibility: hidden;
+}
+
+.wordmark-typed {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.wordmark-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 1px;
+  background: var(--neon);
+  box-shadow: 0 0 10px var(--glow);
+  animation: wordmark-blink 1s steps(2, start) infinite;
+}
+
+@keyframes wordmark-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-caret {
+    animation: none;
+  }
+}
