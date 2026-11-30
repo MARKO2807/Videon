@@ -295,6 +295,7 @@
 }
 
 .portfolio-more a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -306,6 +307,13 @@
   border-bottom: 1px solid rgb(var(--neon-rgb) / 0.35);
   padding-bottom: 0.2rem;
   transition: border-color 0.3s, text-shadow 0.3s;
+}
+
+/* Larger invisible hit area without moving the underline. */
+.portfolio-more a:after {
+  content: "";
+  position: absolute;
+  inset: -0.8rem -0.6rem;
 }
 
 .portfolio-more a:hover {
