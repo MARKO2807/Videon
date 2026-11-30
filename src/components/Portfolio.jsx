@@ -11,6 +11,10 @@ export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
 const DISPLAY_NAME = "Videon";
 const GRID_SIZE = 6;
 
+// Grid options — flip these to change what each post card shows.
+const SHOW_LIKES = false;
+const SHOW_COMMENTS = false; // counts of 0 are always hidden
+
 // Shown while the feed loads, when no feed is configured, or if it fails.
 const PLACEHOLDER_POSTS = Array.from({ length: GRID_SIZE }, (_, i) => ({
   id: `placeholder-${i}`,
@@ -65,20 +69,22 @@ function PostCard({ post, index, t, loading }) {
           </span>
         </div>
 
-        <div className="ig-post-meta">
-          {post.likes != null && (
-            <span className="ig-post-stat">
-              <Heart size={17} strokeWidth={1.8} aria-hidden="true" />
-              {post.likes}
-            </span>
-          )}
-          {post.comments != null && (
-            <span className="ig-post-stat">
-              <MessageCircle size={17} strokeWidth={1.8} aria-hidden="true" />
-              {post.comments}
-            </span>
-          )}
-        </div>
+        {(SHOW_LIKES || SHOW_COMMENTS) && (
+          <div className="ig-post-meta">
+            {SHOW_LIKES && post.likes != null && (
+              <span className="ig-post-stat">
+                <Heart size={17} strokeWidth={1.8} aria-hidden="true" />
+                {post.likes}
+              </span>
+            )}
+            {SHOW_COMMENTS && post.comments != null && (
+              <span className="ig-post-stat">
+                <MessageCircle size={17} strokeWidth={1.8} aria-hidden="true" />
+                {post.comments}
+              </span>
+            )}
+          </div>
+        )}
       </a>
     </li>
   );
