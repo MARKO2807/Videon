@@ -1,16 +1,36 @@
-# React + Vite
+# Videon
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Web stranica za Videon videoprodukciju — [videon.hr](https://videon.hr).
+React + Vite, hostano na Netlifyju (deploy automatski na svaki push na `main`).
 
-Currently, two official plugins are available:
+## Pokretanje
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # produkcijski build u dist/
+npm run lint
+```
 
-## React Compiler
+## Portfolio (Instagram feed)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Sekcija Portfolio prikazuje zadnje objave s Instagrama [@kiki.tke](https://www.instagram.com/kiki.tke/)
+preko [Behold](https://app.behold.so) JSON feeda.
 
-## Expanding the Oxlint configuration
+- ID feeda je u varijabli `VITE_BEHOLD_FEED_ID`:
+  - lokalno u `.env.local` (predložak: `.env.example`)
+  - na Netlifyju u *Project configuration → Environment variables*
+- Bez ID-ja ili ako feed ne radi, prikazuju se placeholderi.
+- Feed se u browseru pamti 10 minuta (`src/hooks/useInstagramFeed.js`).
+- Opcije grida (broj objava, lajkovi, komentari) su na vrhu `src/components/Portfolio.jsx`.
+- Ako Kiki promijeni lozinku na Instagramu, izvor u Beholdu treba ponovo autorizirati
+  (Behold → Sources → isti auth link → Allow).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## O nama video
+
+Kad bude video, staviti ga u `public/videos/` i upisati putanju u `ABOUT_VIDEO`
+u `src/components/About.jsx`. Dok je `null`, tekst je centriran bez videa.
+
+## Prijevodi
+
+Svi tekstovi (HR / EN) su u `src/i18n/translations.js`.

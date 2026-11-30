@@ -82,8 +82,9 @@ export default function useInstagramFeed() {
     return cached ? { status: "ready", feed: cached } : { status: "loading", feed: null };
   });
 
+  // Runs once on mount; a fresh cache hit was already used as initial state.
   useEffect(() => {
-    if (!FEED_URL || state.status === "ready") return;
+    if (!FEED_URL || readCache()) return;
     const controller = new AbortController();
 
     fetch(FEED_URL, { signal: controller.signal })
@@ -103,8 +104,6 @@ export default function useInstagramFeed() {
       });
 
     return () => controller.abort();
-    // Fetch once on mount; status only gates the cached path.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return state;
