@@ -5,7 +5,7 @@ import SiteControls from "./SiteControls.jsx";
 import Wordmark from "./Wordmark.jsx";
 import "./Header.css";
 
-const SECTIONS = ["usluge", "o-nama", "kontakt"];
+const SECTIONS = ["usluge", "portfolio", "o-nama", "kontakt"];
 
 export default function Header() {
   const [docked, setDocked] = useState(false);

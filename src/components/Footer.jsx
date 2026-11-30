@@ -1,10 +1,10 @@
 import { InstagramIcon } from "./SocialIcons.jsx";
+import { INSTAGRAM_URL } from "./Portfolio.jsx";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import Wordmark from "./Wordmark.jsx";
 import "./Footer.css";
 
-const SECTIONS = ["usluge", "o-nama", "kontakt"];
-const INSTAGRAM_URL = "#";
+const SECTIONS = ["usluge", "portfolio", "o-nama", "kontakt"];
 
 export default function Footer() {
   const year = new Date().getFullYear();

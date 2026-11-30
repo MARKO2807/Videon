@@ -18,7 +18,7 @@ export const translations = {
     meta: { title: "Videon — Videoprodukcija" },
 
     nav: {
-      links: { usluge: "Usluge", "o-nama": "O nama", kontakt: "Kontakt" },
+      links: { usluge: "Usluge", portfolio: "Portfolio", "o-nama": "O nama", kontakt: "Kontakt" },
       cta: "Zatraži ponudu",
       openMenu: "Otvori izbornik",
       closeMenu: "Zatvori izbornik",
@@ -68,6 +68,18 @@ export const translations = {
           desc: "Korekcija boje, dizajn zvuka i efekti — završni sloj koji snimku pretvara u film.",
         },
       ],
+    },
+
+    portfolio: {
+      eyebrow: "Naši radovi",
+      title: "Portfolio",
+      sub: "Izbor najnovijih projekata — više kadrova i iza scene na našem Instagramu.",
+      follow: "Prati",
+      more: "Pogledaj sve na Instagramu",
+      placeholder: "Objava uskoro",
+      loading: "Učitavam",
+      postLabel: "Otvori objavu na Instagramu",
+      stats: { followers: "pratitelja", following: "prati" },
     },
 
     about: {
@@ -124,7 +136,7 @@ export const translations = {
     meta: { title: "Videon — Video Production" },
 
     nav: {
-      links: { usluge: "Services", "o-nama": "About", kontakt: "Contact" },
+      links: { usluge: "Services", portfolio: "Portfolio", "o-nama": "About", kontakt: "Contact" },
       cta: "Get a quote",
       openMenu: "Open menu",
       closeMenu: "Close menu",
@@ -174,6 +186,18 @@ export const translations = {
           desc: "Colour grading, sound design and effects — the final layer that turns footage into film.",
         },
       ],
+    },
+
+    portfolio: {
+      eyebrow: "Our work",
+      title: "Portfolio",
+      sub: "A selection of recent projects — more shots and behind the scenes on our Instagram.",
+      follow: "Follow",
+      more: "See everything on Instagram",
+      placeholder: "Post coming soon",
+      loading: "Loading",
+      postLabel: "Open Instagram post",
+      stats: { followers: "followers", following: "following" },
     },
 
     about: {
