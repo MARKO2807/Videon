@@ -52,7 +52,11 @@ export default function CursorFX() {
       current.y += (target.y - current.y) * 0.3;
 
       const now = performance.now();
-      points.push({ x: current.x, y: current.y, t: now });
+      // Only record real movement, so a resting pointer lets the trail run out.
+      const last = points[points.length - 1];
+      if (!last || Math.abs(last.x - current.x) > 0.1 || Math.abs(last.y - current.y) > 0.1) {
+        points.push({ x: current.x, y: current.y, t: now });
+      }
       while (points.length > MAX_POINTS || (points.length && now - points[0].t > TRAIL_MS)) {
         points.shift();
       }

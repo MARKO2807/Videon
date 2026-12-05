@@ -29,7 +29,9 @@ export default function Footer() {
           </ul>
 
           <div className="site-footer-social">
-            <a className="site-footer-social-link" href={INSTAGRAM_URL}
+            <a
+              className="site-footer-social-link"
+              href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -57,15 +59,6 @@ export default function Footer() {
         <p className="site-footer-copy">
           © {year} Videon. {t.footer.rights}
         </p>
-
-        <a
-          className="site-footer-credit"
-          href="https://markobare.dev"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {t.footer.credit} <em>markobare.dev</em>
-        </a>
       </div>
     </footer>
   );
