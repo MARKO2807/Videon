@@ -38,10 +38,11 @@ export default function CursorFX() {
     const points = [];
     let target = { x: width / 2, y: height / 2 };
     let current = { ...target };
-    let frame;
+    let frame = 0;
 
     const onMove = (e) => {
       target = { x: e.clientX, y: e.clientY };
+      if (!frame) frame = requestAnimationFrame(render);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
 
@@ -78,6 +79,15 @@ export default function CursorFX() {
         ctx.stroke();
       }
 
+      // Park the loop once the dot has settled and the trail has faded, so an
+      // idle pointer costs nothing; the next pointermove wakes it up.
+      const settled =
+        Math.abs(target.x - current.x) < 0.1 && Math.abs(target.y - current.y) < 0.1;
+      if (settled && points.length < 2) {
+        ctx.clearRect(0, 0, width, height);
+        frame = 0;
+        return;
+      }
       frame = requestAnimationFrame(render);
     };
     frame = requestAnimationFrame(render);

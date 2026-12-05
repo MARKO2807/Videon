@@ -45,7 +45,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
-  width: min(80vw, 560px);
+  width: min(74vw, 560px);
   padding: clamp(1.1rem, 3.5vw, 1.85rem) clamp(0.65rem, 2.5vw, 1.15rem);
 }
 

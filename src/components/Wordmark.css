@@ -1,55 +1,55 @@
 .wordmark {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--text);
+  gap: 0.55rem;
+  padding: 0.4rem 0.95rem 0.4rem 0.8rem;
+  border: 1px solid rgb(var(--neon-rgb) / 0.5);
+  border-radius: 999px;
+  background: rgb(var(--neon-rgb) / 0.03);
+  box-shadow: 0 0 18px rgb(var(--neon-rgb) / 0.22), inset 0 0 14px rgb(var(--neon-rgb) / 0.12);
   white-space: nowrap;
+  transition: border-color 0.25s ease, box-shadow 0.3s ease;
 }
 
-.wordmark-bracket {
-  color: var(--neon-bright);
-  text-shadow: 0 0 14px var(--glow);
+a:hover > .wordmark {
+  border-color: var(--neon-bright);
+  box-shadow: 0 0 26px rgb(var(--neon-rgb) / 0.38), inset 0 0 16px rgb(var(--neon-rgb) / 0.18);
+}
+
+.wordmark-rec {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff2d7a;
+  box-shadow: 0 0 8px #ff2d7a, 0 0 16px rgb(255 0 95 / 0.6);
+  animation: wordmark-rec 1.6s ease-in-out infinite;
 }
 
 .wordmark-name {
-  position: relative;
-  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neon);
+  text-shadow: 0 0 10px rgb(var(--neon-rgb) / 0.55), 0 0 24px rgb(var(--neon-rgb) / 0.25);
 }
 
-.wordmark-ghost {
-  visibility: hidden;
-}
-
-.wordmark-typed {
-  position: absolute;
-  inset: 0;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-}
-
-.wordmark-caret {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  margin-left: 1px;
-  background: var(--neon);
-  box-shadow: 0 0 10px var(--glow);
-  animation: wordmark-blink 1s steps(2, start) infinite;
-}
-
-@keyframes wordmark-blink {
+@keyframes wordmark-rec {
+  0%,
   to {
-    visibility: hidden;
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wordmark-caret {
+  .wordmark-rec {
     animation: none;
   }
 }

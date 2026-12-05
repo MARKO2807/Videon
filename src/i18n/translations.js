@@ -1,7 +1,6 @@
 // The `value` on each service stays Croatian in both languages so the inbox that
 // receives the Netlify submissions always reads the same set of labels.
 const SERVICE_VALUES = [
-  "Vjenčanje",
   "Događanje / konferencija",
   "Promotivni video ili reklama",
   "Glazbeni spot",
@@ -37,11 +36,11 @@ export const translations = {
     services: {
       eyebrow: "Što radimo",
       title: "Usluge",
-      sub: "Visokokvalitetne video usluge za razne prilike i potrebe — od intimnih trenutaka do velikih produkcija.",
+      sub: "Visokokvalitetne video usluge za razne prilike i potrebe — od manjih projekata do velikih produkcija.",
       items: [
         {
           title: "Događanja uživo",
-          desc: "Vjenčanja, koncerti i konferencije — snimljeno iz više kutova, bez druge prilike i bez propuštenog kadra.",
+          desc: "Koncerti, konferencije i korporativna događanja — snimljeno iz više kutova, bez druge prilike i bez propuštenog kadra.",
         },
         {
           title: "Produkcija i montaža",
@@ -87,7 +86,7 @@ export const translations = {
       title: "O nama",
       sub: "Tko smo, kako radimo i zašto nam je svaki kadar važan.",
       p1: "<strong>Videon</strong> je specijalizirani obrt za snimanje kamerom, koji pruža visokokvalitetne video usluge za razne prilike i potrebe. Naš tim profesionalaca koristi najnoviju tehnologiju i kreativne metode kako bi zabilježio važne trenutke s vrhunskom preciznošću i estetikom.",
-      p2: "Bilo da vam je potrebna usluga snimanja vjenčanja, korporativnih događaja, glazbenih spotova, reklama, dokumentaraca ili promotivnih videa, mi smo tu da kreiramo besprijekoran vizualni sadržaj prilagođen vašim zahtjevima.",
+      p2: "Bilo da vam je potrebna usluga snimanja korporativnih događaja, koncerata, glazbenih spotova, reklama, dokumentaraca ili promotivnih videa, mi smo tu da kreiramo besprijekoran vizualni sadržaj prilagođen vašim zahtjevima.",
       p3: "Ponosimo se pažljivim pristupom svakom projektu, uzimajući u obzir specifične želje i ciljeve naših klijenata. Naš cilj je stvoriti jedinstvene video zapise koji pričaju priču, bude emocije i ostavljaju trajan dojam.",
       cta: "Kontaktirajte nas",
     },
@@ -113,7 +112,6 @@ export const translations = {
       successAgain: "Pošalji novu poruku",
       errorBody: "Slanje trenutno nije uspjelo. Pišite nam izravno na",
       serviceLabels: [
-        "Vjenčanje",
         "Događanje / konferencija",
         "Promotivni video ili reklama",
         "Glazbeni spot",
@@ -154,11 +152,11 @@ export const translations = {
     services: {
       eyebrow: "What we do",
       title: "Services",
-      sub: "High-quality video services for every occasion and need — from intimate moments to large productions.",
+      sub: "High-quality video services for every occasion and need — from small projects to large productions.",
       items: [
         {
           title: "Live events",
-          desc: "Weddings, concerts and conferences — captured from several angles, with no second chances and no missed shots.",
+          desc: "Concerts, conferences and corporate events — captured from several angles, with no second chances and no missed shots.",
         },
         {
           title: "Production and editing",
@@ -204,7 +202,7 @@ export const translations = {
       title: "About us",
       sub: "Who we are, how we work, and why every frame matters to us.",
       p1: "<strong>Videon</strong> is a specialist video production business providing high-quality video services for a wide range of occasions and needs. Our team of professionals uses the latest technology and creative methods to capture important moments with outstanding precision and aesthetics.",
-      p2: "Whether you need filming for a wedding, a corporate event, a music video, an advert, a documentary or promotional content, we are here to create flawless visuals tailored to your requirements.",
+      p2: "Whether you need filming for a corporate event, a concert, a music video, an advert, a documentary or promotional content, we are here to create flawless visuals tailored to your requirements.",
       p3: "We take pride in a careful approach to every project, taking our clients' specific wishes and goals into account. Our aim is to create distinctive films that tell a story, stir emotion and leave a lasting impression.",
       cta: "Get in touch",
     },
@@ -230,7 +228,6 @@ export const translations = {
       successAgain: "Send another message",
       errorBody: "Sending failed just now. Email us directly at",
       serviceLabels: [
-        "Wedding",
         "Event / conference",
         "Promo video or advert",
         "Music video",

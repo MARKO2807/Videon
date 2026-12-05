@@ -29,7 +29,11 @@ export default function Footer() {
           </ul>
 
           <div className="site-footer-social">
-            <a className="site-footer-social-link" href={INSTAGRAM_URL} aria-label="Instagram">
+            <a className="site-footer-social-link" href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
               <InstagramIcon />
             </a>
           </div>
