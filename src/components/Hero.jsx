@@ -2,17 +2,25 @@ import { ChevronDown } from "lucide-react";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import { InstagramIcon } from "./SocialIcons.jsx";
 import { INSTAGRAM_URL } from "./Portfolio.jsx";
+import HeroHUD from "./HeroHUD.jsx";
+import { INTRO_DELAY_S } from "../intro.js";
 import "./Hero.css";
 
 export default function Hero() {
   const { t } = useLang();
 
   return (
-    <section id="top" className="hero page-section">
+    <section
+      id="top"
+      className="hero page-section"
+      style={{ "--intro-delay": `${INTRO_DELAY_S}s` }}
+    >
       <div className="hero-noise" aria-hidden="true" />
       <div className="hero-gridlines" aria-hidden="true" />
 
       <div className="hero-cinematic">
+        <HeroHUD />
+
         <div className="hero-center">
           <div className="hero-halo" aria-hidden="true">
             <span className="hero-halo-ring hero-halo-ring--outer" />

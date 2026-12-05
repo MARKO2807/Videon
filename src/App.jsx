@@ -1,6 +1,7 @@
 import { LanguageProvider, useLang } from "./i18n/LanguageContext.jsx";
 import useReveal from "./hooks/useReveal.js";
 import useLenis from "./hooks/useLenis.js";
+import BootIntro from "./components/BootIntro.jsx";
 import CursorFX from "./components/CursorFX.jsx";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
@@ -21,6 +22,7 @@ function Site() {
         {t.nav.skip}
       </a>
 
+      <BootIntro />
       <CursorFX />
       <Header />
 

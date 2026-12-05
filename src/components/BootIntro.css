@@ -1,0 +1,273 @@
+/* Timeline: 0–1.35s countdown · 1.35s flash + REC · 1.4–2.0s shutter opens. */
+
+.boot {
+  --beat: 0.45s;
+  --open-at: 1.35s;
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  font-family: var(--font-mono);
+}
+
+html.boot-lock,
+html.boot-lock body {
+  overflow: hidden;
+}
+
+/* --- shutter: two black halves that split open --------------------- */
+
+.boot-shutter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: #000;
+  animation: 0.6s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--open-at) + 0.05s) forwards;
+}
+
+.boot-shutter--top {
+  top: 0;
+  border-bottom: 1px solid rgb(var(--neon-rgb) / 0.5);
+  box-shadow: 0 0 30px rgb(var(--neon-rgb) / 0.35);
+  animation-name: boot-open-up;
+}
+
+.boot-shutter--bottom {
+  bottom: 0;
+  border-top: 1px solid rgb(var(--neon-rgb) / 0.5);
+  box-shadow: 0 0 30px rgb(var(--neon-rgb) / 0.35);
+  animation-name: boot-open-down;
+}
+
+@keyframes boot-open-up {
+  to {
+    transform: translateY(-102%);
+  }
+}
+
+@keyframes boot-open-down {
+  to {
+    transform: translateY(102%);
+  }
+}
+
+/* --- viewfinder + countdown ---------------------------------------- */
+
+.boot-stage {
+  position: absolute;
+  inset: 0;
+  animation: boot-stage-out 0.2s ease-out var(--open-at) forwards;
+}
+
+@keyframes boot-stage-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.boot-cross {
+  position: absolute;
+  background: rgb(var(--neon-rgb) / 0.12);
+}
+
+.boot-cross--h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+
+.boot-cross--v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+
+.boot-corner {
+  position: absolute;
+  width: clamp(26px, 5vw, 64px);
+  height: clamp(26px, 5vw, 64px);
+  border: 0 solid rgb(var(--neon-rgb) / 0.7);
+  filter: drop-shadow(0 0 6px rgb(var(--neon-rgb) / 0.55));
+  animation: boot-corner-in 0.5s var(--ease-out) both;
+}
+
+.boot-corner--tl { top: 1.25rem; left: 1.25rem; border-top-width: 3px; border-left-width: 3px; }
+.boot-corner--tr { top: 1.25rem; right: 1.25rem; border-top-width: 3px; border-right-width: 3px; }
+.boot-corner--bl { bottom: 1.25rem; left: 1.25rem; border-bottom-width: 3px; border-left-width: 3px; }
+.boot-corner--br { bottom: 1.25rem; right: 1.25rem; border-bottom-width: 3px; border-right-width: 3px; }
+
+@keyframes boot-corner-in {
+  from {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+
+.boot-status {
+  position: absolute;
+  top: calc(1.25rem + clamp(0.85rem, 2.6vw, 2rem));
+  left: calc(1.25rem + clamp(0.85rem, 2.6vw, 2rem));
+  display: grid;
+  font-size: clamp(0.8rem, 1.7vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+.boot-status > * {
+  grid-area: 1 / 1;
+}
+
+.boot-status-stby {
+  color: var(--text-muted);
+  animation: boot-hide 0s linear calc(var(--open-at) - 0.1s) forwards;
+}
+
+.boot-status-rec {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: #ff5a76;
+  text-shadow: 0 0 12px rgb(255 40 80 / 0.75);
+  opacity: 0;
+  animation: boot-show 0s linear calc(var(--open-at) - 0.1s) forwards;
+}
+
+.boot-status-rec i {
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  background: #ff3b5c;
+  box-shadow: 0 0 10px #ff2d55, 0 0 24px rgb(255 0 60 / 0.75);
+}
+
+.boot-meta {
+  position: absolute;
+  top: calc(1.25rem + clamp(0.85rem, 2.6vw, 2rem));
+  right: calc(1.25rem + clamp(0.85rem, 2.6vw, 2rem));
+  font-size: clamp(0.7rem, 1.3vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+}
+
+@keyframes boot-hide {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes boot-show {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Film-leader countdown */
+
+.boot-leader {
+  --size: min(58vmin, 420px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+}
+
+.boot-ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.boot-ring--outer {
+  inset: 0;
+  border: 2px solid rgb(var(--neon-rgb) / 0.65);
+  box-shadow: 0 0 40px rgb(var(--neon-rgb) / 0.35), inset 0 0 30px rgb(var(--neon-rgb) / 0.15);
+}
+
+.boot-ring--inner {
+  inset: 12%;
+  border: 1px solid rgb(var(--neon-rgb) / 0.35);
+}
+
+/* The radar-like wedge that sweeps once per number. */
+.boot-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(rgb(var(--neon-rgb) / 0.35), rgb(var(--neon-rgb) / 0) 70deg, #0000 360deg);
+  -webkit-mask: radial-gradient(circle, #000 69%, #0000 70%);
+  mask: radial-gradient(circle, #000 69%, #0000 70%);
+  animation: boot-sweep var(--beat) linear 3;
+}
+
+@keyframes boot-sweep {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+.boot-num {
+  grid-area: 1 / 1;
+  font-family: var(--font-display);
+  font-size: calc(var(--size) * 0.56);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--neon);
+  text-shadow: 0 0 18px #ffffff59, 0 0 42px rgb(var(--neon-rgb) / 0.7),
+    0 0 90px rgb(var(--neon-rgb) / 0.4);
+  opacity: 0;
+  animation: boot-num var(--beat) var(--ease-out) calc(var(--i) * var(--beat)) both;
+}
+
+@keyframes boot-num {
+  0% {
+    opacity: 0;
+    scale: 1.35;
+    filter: blur(6px);
+  }
+  18% {
+    opacity: 1;
+    scale: 1;
+    filter: none;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+/* --- flash on "REC" ------------------------------------------------- */
+
+.boot-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, #fff, rgb(var(--neon-rgb) / 0.6) 40%, #0000 75%);
+  opacity: 0;
+  mix-blend-mode: screen;
+  animation: boot-flash 0.35s ease-out var(--open-at) both;
+}
+
+@keyframes boot-flash {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
