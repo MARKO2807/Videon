@@ -54,7 +54,7 @@ Svi tekstovi (HR / EN) su u `src/i18n/translations.js`.
 ## Snijeg i Djed Božićnjak
 
 Od 1. prosinca do 6. siječnja po cijelom webu pada snijeg, a Djed Božićnjak sa sanjkama
-preleti ekran odmah na otvaranju stranice, pa opet svakih 45–80 s
+preleti ekran odmah na otvaranju stranice, pa opet 5 s nakon svakog prelaska, naizmjence slijeva i zdesna
 (`src/components/Winter.jsx`, crtež sanjki u `SantaSleigh.jsx`). Ako u bilo kojem trenutku
 utipkaš `hohoho`, odmah ga pozoveš.
 

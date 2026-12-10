@@ -6,14 +6,14 @@ import "./Winter.css";
 //  - gentle snow in three depths that drifts with the wind, scrolls with the
 //    page by depth (so it feels like it falls in the scene, not on the glass)
 //    and swirls away from the laser cursor;
-//  - Santa's sleigh crosses the screen trailing stardust: once as the page
-//    opens, then now and then.
+//  - Santa's sleigh crosses the screen trailing stardust: as the page opens,
+//    then again 5 s after each pass, alternating left and right.
 // Typing "hohoho" anywhere calls him in early. Off for reduced motion.
 
 const TAU = Math.PI * 2;
 const FIRST_FLIGHT_MS = 500; // mounted by WinterLoader once the intro is done
 const MAX_SPARKLES = 160;
-const NEXT_FLIGHT_MS = [45000, 80000];
+const NEXT_FLIGHT_MS = 5000; // pause after he leaves the screen; each pass flips sides
 const SUMMON = "hohoho";
 
 // far, middle, near
@@ -179,6 +179,13 @@ export default function Winter() {
       }, ms);
     };
 
+    // Each pass picks a new path: a quadratic curve from one side to the
+    // other that may glide down, climb, dip and pull up, or hop over a crest.
+    // He speeds up going down and slows going up, and the sleigh pitches with
+    // the direction of travel (eased, so it has some weight).
+    const PATH_STEPS = 120;
+    const MAX_TILT = 26;
+
     const launch = () => {
       if (flight) return;
       window.clearTimeout(timer);
@@ -188,61 +195,94 @@ export default function Winter() {
       const sh = santa.offsetHeight;
       const dir = nextDir;
       nextDir = -nextDir;
-      const startX = dir === 1 ? -sw - 30 : width + 30;
-      const endX = dir === 1 ? width + 30 : -sw - 30;
-      // A band in the upper part of the screen, below the header and the
-      // hero's REC / timecode row.
-      const top = Math.max(height * 0.2, 150);
-      const y0 = top + Math.random() * height * 0.16;
-      const y1 = clamp(y0 + (Math.random() - 0.5) * height * 0.14, top, height * 0.42);
 
-      flight = {
-        start: performance.now(),
-        dur: clamp(Math.abs(endX - startX) / 0.26, 5200, 9500),
-        dir,
-        startX,
-        endX,
-        y0,
-        y1,
-        sw,
-        sh,
-      };
+      // Centre-line path, starting and ending fully off screen.
+      const pad = sw * 0.65 + 20;
+      const x0 = dir === 1 ? -pad : width + pad;
+      const x2 = dir === 1 ? width + pad : -pad;
+      const top = Math.max(height * 0.14, 110); // clear of the header
+      const bottom = height * 0.68;
+      const pick = () => top + Math.random() * (bottom - top);
+      const y0 = pick();
+      // Keep the overall slope gentle enough to read as flying, not falling.
+      const maxDrop = Math.abs(x2 - x0) * 0.4;
+      const y2 = clamp(pick(), y0 - maxDrop, y0 + maxDrop);
+      const bend = (Math.random() * 2 - 1) * height * 0.22; // + dips, - crests
+      const x1 = (x0 + x2) / 2 + (Math.random() - 0.5) * width * 0.3;
+      const y1 = clamp((y0 + y2) / 2 + bend, top - height * 0.06, bottom + height * 0.08);
+
+      const pts = [];
+      let length = 0;
+      for (let i = 0; i <= PATH_STEPS; i += 1) {
+        const t = i / PATH_STEPS;
+        const u = 1 - t;
+        const x = u * u * x0 + 2 * u * t * x1 + t * t * x2;
+        const y = u * u * y0 + 2 * u * t * y1 + t * t * y2;
+        if (i) length += Math.hypot(x - pts[i - 1].x, y - pts[i - 1].y);
+        pts.push({ x, y, s: length });
+      }
+
+      const base = length / clamp(length / 0.26, 5200, 9500); // px per ms
+      const now = performance.now();
+      flight = { dir, sw, sh, pts, length, base, v: base, s: 0, i: 0, tilt: null, last: now, bob: Math.random() * TAU };
       santa.classList.add("is-flying");
     };
 
     const land = () => {
       flight = null;
       santa.classList.remove("is-flying");
-      schedule(rand(NEXT_FLIGHT_MS));
+      schedule(NEXT_FLIGHT_MS);
     };
-
-    const BOB = 14;
-    const BOB_WAVES = 1.5;
 
     const flySanta = (now, k) => {
       const f = flight;
-      const p = (now - f.start) / f.dur;
-      if (p >= 1) {
+      const dt = Math.min(now - f.last, 50);
+      f.last = now;
+
+      f.s += f.v * dt;
+      const { pts } = f;
+      while (f.i < PATH_STEPS && pts[f.i + 1].s < f.s) f.i += 1;
+      if (f.i >= PATH_STEPS) {
         land();
         return;
       }
 
-      const x = f.startX + (f.endX - f.startX) * p;
-      const y = f.y0 + (f.y1 - f.y0) * p + Math.sin(p * TAU * BOB_WAVES) * BOB;
-      const dy = f.y1 - f.y0 + BOB * TAU * BOB_WAVES * Math.cos(p * TAU * BOB_WAVES);
-      const tilt = clamp((Math.atan(dy / (f.endX - f.startX)) * 180) / Math.PI, -12, 12);
-      santa.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg) scaleX(${f.dir})`;
+      const a = pts[f.i];
+      const b = pts[f.i + 1];
+      const seg = b.s - a.s || 1;
+      const along = (f.s - a.s) / seg;
+      const tx = b.x - a.x;
+      const ty = b.y - a.y;
+      const cx = a.x + tx * along;
+      const cy = a.y + ty * along;
 
-      // Stardust from the back of the sleigh and its runner.
-      const rearX = x + f.sw * (f.dir === 1 ? 0.06 : 0.94);
-      const rearY = y + f.sh * 0.78;
+      // Downhill is faster, uphill slower; eased so speed changes feel heavy.
+      const slope = ty / seg; // +1 straight down, -1 straight up
+      const target = f.base * clamp(1 + 0.75 * slope, 0.65, 1.45);
+      f.v += (target - f.v) * Math.min(1, 0.04 * k);
+
+      // Pitch follows the direction of travel, with a little lag.
+      const pitch = clamp((Math.atan(ty / tx) * 180) / Math.PI, -MAX_TILT, MAX_TILT);
+      f.tilt = f.tilt === null ? pitch : f.tilt + (pitch - f.tilt) * Math.min(1, 0.1 * k);
+
+      f.bob += 0.05 * k;
+      const lift = Math.sin(f.bob) * 5;
+      santa.style.transform = `translate3d(${cx - f.sw / 2}px, ${cy - f.sh / 2 + lift}px, 0) rotate(${f.tilt}deg) scaleX(${f.dir})`;
+
+      // Stardust from the back of the sleigh, trailing along the heading.
+      const rad = (f.tilt * Math.PI) / 180;
+      const hx = f.dir * Math.cos(rad);
+      const hy = f.dir * Math.sin(rad);
+      const rearX = cx - hx * f.sw * 0.44 - Math.sin(rad) * f.sh * 0.26;
+      const rearY = cy + lift - hy * f.sw * 0.44 + Math.cos(rad) * f.sh * 0.26;
       const emit = Math.random() < 0.5 * k ? 2 : 1;
       for (let i = 0; i < emit && sparkles.length < MAX_SPARKLES; i += 1) {
+        const kick = rand([0.15, 0.7]);
         sparkles.push({
           x: rearX + (Math.random() - 0.5) * 14,
           y: rearY + (Math.random() - 0.5) * 10,
-          vx: -f.dir * rand([0.15, 0.7]),
-          vy: rand([-0.25, 0.35]),
+          vx: -hx * kick,
+          vy: -hy * kick + rand([-0.2, 0.3]),
           life: 0,
           max: rand([45, 95]),
           size: rand([4, 10]),
