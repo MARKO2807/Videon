@@ -14,7 +14,7 @@
   --text: #fafafa;
   --text-soft: #e8e8e8;
   --text-muted: #9a9a9a;
-  --text-dim: #6e6e6e;
+  --text-dim: #808080; /* 5.3:1 on black, clears WCAG AA for small text */
 
   --neon: #00ffff;
   --neon-bright: #7afdff;
@@ -121,6 +121,18 @@ button {
 
 .page-section {
   scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .skip-link {

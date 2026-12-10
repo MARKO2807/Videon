@@ -14,7 +14,12 @@ const DEFAULT_SERVICE = "Promotivni video ili reklama";
 
 export const translations = {
   hr: {
-    meta: { title: "Videon — Videoprodukcija" },
+    meta: {
+      title: "Videon — Videoprodukcija iz Zagreba",
+      description:
+        "Videon je videoprodukcija iz Zagreba: snimanje događanja i konferencija, reklame, glazbeni spotovi, dokumentarci i zračne snimke dronom. Zatražite ponudu.",
+      ogLocale: "hr_HR",
+    },
 
     nav: {
       links: { usluge: "Usluge", portfolio: "Portfolio", "o-nama": "O nama", kontakt: "Kontakt" },
@@ -28,6 +33,8 @@ export const translations = {
     hero: {
       lineOne: "Videon",
       tagline: "Videoprodukcija",
+      // Read by screen readers and search engines as the rest of the h1.
+      headingRest: "videoprodukcija iz Zagreba",
       locationPrefix: "Iz",
       location: "Zagreba",
       scrollHint: "Skrolaj",
@@ -130,7 +137,12 @@ export const translations = {
   },
 
   en: {
-    meta: { title: "Videon — Video Production" },
+    meta: {
+      title: "Videon — Video Production in Zagreb, Croatia",
+      description:
+        "Videon is a video production company in Zagreb, Croatia: event and conference filming, commercials, music videos, documentaries and drone footage. Get a quote.",
+      ogLocale: "en_GB",
+    },
 
     nav: {
       links: { usluge: "Services", portfolio: "Portfolio", "o-nama": "About", kontakt: "Contact" },
@@ -144,6 +156,7 @@ export const translations = {
     hero: {
       lineOne: "Videon",
       tagline: "Video Production",
+      headingRest: "video production in Zagreb",
       locationPrefix: "From",
       location: "Zagreb",
       scrollHint: "Scroll",

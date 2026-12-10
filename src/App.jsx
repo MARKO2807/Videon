@@ -3,6 +3,8 @@ import useReveal from "./hooks/useReveal.js";
 import useLenis from "./hooks/useLenis.js";
 import BootIntro from "./components/BootIntro.jsx";
 import CursorFX from "./components/CursorFX.jsx";
+import WinterLoader from "./components/WinterLoader.jsx";
+import { WINTER_SEASON } from "./season.js";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import Services from "./components/Services.jsx";
@@ -24,6 +26,7 @@ function Site() {
 
       <BootIntro />
       <CursorFX />
+      {WINTER_SEASON && <WinterLoader />}
       <Header />
 
       <main id="main" className="app-main">
@@ -39,9 +42,10 @@ function Site() {
   );
 }
 
-export default function App() {
+// `lang` is passed only by the build-time prerender (src/entry-server.jsx).
+export default function App({ lang }) {
   return (
-    <LanguageProvider>
+    <LanguageProvider initialLang={lang}>
       <Site />
     </LanguageProvider>
   );

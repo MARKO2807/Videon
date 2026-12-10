@@ -14,7 +14,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="site-footer-brand">
-          <a href="#top" aria-label={t.footer.backToTop}>
+          <a href="#top" aria-label={`Videon — ${t.footer.backToTop}`}>
             <Wordmark />
           </a>
 

@@ -31,6 +31,7 @@ export default function Hero() {
           <div className="hero-center-inner">
             <h1 className="hero-nameblock">
               <span className="hero-name-line hero-name-line--neon">{t.hero.lineOne}</span>
+              <span className="sr-only"> — {t.hero.headingRest}</span>
             </h1>
 
             <p className="hero-tagline">
