@@ -92,6 +92,7 @@
   .skills-row-track--3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .skills-row-track--2,
   .skills-row-track--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -107,6 +108,11 @@
   }
   .skills-row-track--4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* Two cards under a row of three: same card width, centred. */
+  .skills-row-track--2 {
+    width: calc((100% - 2rem) * 2 / 3 + 1rem);
+    margin-inline: auto;
   }
   .skill-card {
     padding: 1.3rem 1.2rem;

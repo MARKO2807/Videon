@@ -16,12 +16,12 @@ const template = await readFile(`${dist}index.html`, "utf8");
 const OG = {
   hr: {
     description:
-      "Događanja, reklame, glazbeni spotovi, dokumentarci i zračne snimke. Pričamo vaše priče kroz sliku.",
+      "Reelsi, eventi, produkcija i montaža, snimanje dronom i postprodukcija. Pričamo vaše priče kroz sliku.",
     imageAlt: "Videon — videoprodukcija iz Zagreba, neonski logo u okviru",
   },
   en: {
     description:
-      "Events, commercials, music videos, documentaries and drone footage. We tell your stories through pictures.",
+      "Reels, events, production and editing, drone filming and post-production. We tell your stories through pictures.",
     imageAlt: "Videon — video production in Zagreb, neon logo in a camera frame",
   },
 };

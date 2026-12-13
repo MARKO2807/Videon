@@ -1,23 +1,23 @@
 // The `value` on each service stays Croatian in both languages so the inbox that
 // receives the Netlify submissions always reads the same set of labels.
 const SERVICE_VALUES = [
-  "Događanje / konferencija",
-  "Promotivni video ili reklama",
-  "Glazbeni spot",
-  "Dokumentarac",
-  "Zračne snimke (dron)",
+  "Reels / društvene mreže",
+  "Event / konferencija",
+  "Produkcija i montaža",
+  "Snimanje dronom",
+  "Postprodukcija",
   "Drugo",
 ];
 
 // Pre-selected option in the contact form.
-const DEFAULT_SERVICE = "Promotivni video ili reklama";
+const DEFAULT_SERVICE = "Reels / društvene mreže";
 
 export const translations = {
   hr: {
     meta: {
       title: "Videon — Videoprodukcija iz Zagreba",
       description:
-        "Videon je videoprodukcija iz Zagreba: snimanje događanja i konferencija, reklame, glazbeni spotovi, dokumentarci i zračne snimke dronom. Zatražite ponudu.",
+        "Videon je videoprodukcija iz Zagreba: reelsi za društvene mreže, snimanje evenata i konferencija, produkcija i montaža, snimanje dronom i postprodukcija. Zatražite ponudu.",
       ogLocale: "hr_HR",
     },
 
@@ -46,32 +46,24 @@ export const translations = {
       sub: "Visokokvalitetne video usluge za razne prilike i potrebe — od manjih projekata do velikih produkcija.",
       items: [
         {
-          title: "Događanja uživo",
-          desc: "Koncerti, konferencije i korporativna događanja — snimljeno iz više kutova, bez druge prilike i bez propuštenog kadra.",
+          title: "Reels",
+          desc: "Kratki, dinamični i vizualno atraktivni videozapisi prilagođeni društvenim mrežama i modernoj digitalnoj komunikaciji.",
+        },
+        {
+          title: "Eventi",
+          desc: "Eventi, konferencije i korporativna događanja — profesionalno zabilježeni uz naglasak na atmosferu, emocije i ključne trenutke.",
         },
         {
           title: "Produkcija i montaža",
-          desc: "Od prve klape do finalnog reza — kompletan proces pod jednim krovom.",
+          desc: "Od prve ideje do finalnog videa — kompletna produkcija, snimanje i montaža na jednom mjestu.",
         },
         {
-          title: "Reklame",
-          desc: "Sadržaj koji nosi vaš brend i pretvara gledatelje u klijente.",
-        },
-        {
-          title: "Glazbeni spotovi",
-          desc: "Vizualni identitet za vašu pjesmu, s osjećajem za ritam i priču.",
-        },
-        {
-          title: "Dokumentarci",
-          desc: "Duboke priče ispričane strpljivo, s poštovanjem prema stvarnim likovima.",
-        },
-        {
-          title: "Zračne snimke",
-          desc: "Perspektiva iz zraka koja doda razmjer i dramu svakoj produkciji.",
+          title: "Snimanje dronom",
+          desc: "Impresivne zračne perspektive koje svakom projektu daju dodatnu dimenziju i vizualnu atraktivnost.",
         },
         {
           title: "Postprodukcija",
-          desc: "Korekcija boje, dizajn zvuka i efekti — završni sloj koji snimku pretvara u film.",
+          desc: "Profesionalna korekcija boje, obrada zvuka i vizualni efekti koji zaokružuju završni izgled videa.",
         },
       ],
     },
@@ -92,9 +84,8 @@ export const translations = {
       eyebrow: "Profil",
       title: "O nama",
       sub: "Tko smo, kako radimo i zašto nam je svaki kadar važan.",
-      p1: "<strong>Videon</strong> je specijalizirani obrt za snimanje kamerom, koji pruža visokokvalitetne video usluge za razne prilike i potrebe. Naš tim profesionalaca koristi najnoviju tehnologiju i kreativne metode kako bi zabilježio važne trenutke s vrhunskom preciznošću i estetikom.",
-      p2: "Bilo da vam je potrebna usluga snimanja korporativnih događaja, koncerata, glazbenih spotova, reklama, dokumentaraca ili promotivnih videa, mi smo tu da kreiramo besprijekoran vizualni sadržaj prilagođen vašim zahtjevima.",
-      p3: "Ponosimo se pažljivim pristupom svakom projektu, uzimajući u obzir specifične želje i ciljeve naših klijenata. Naš cilj je stvoriti jedinstvene video zapise koji pričaju priču, bude emocije i ostavljaju trajan dojam.",
+      p1: "<strong>VIDEON</strong> je moj obrt za videoprodukciju kroz koji se bavim snimanjem, montažom i stvaranjem video sadržaja za različite namjene. Od evenata i poslovnih događanja do promotivnih videa i sadržaja za društvene mreže.",
+      p2: "Svakom projektu pristupam individualno, s naglaskom na dobru priču, kvalitetnu sliku i detalje koji čine razliku. Cilj mi je stvoriti video koji ne samo da izgleda dobro, već prenosi atmosferu, emociju i ostavlja dojam.",
       cta: "Kontaktirajte nas",
     },
 
@@ -119,11 +110,11 @@ export const translations = {
       successAgain: "Pošalji novu poruku",
       errorBody: "Slanje trenutno nije uspjelo. Pišite nam izravno na",
       serviceLabels: [
-        "Događanje / konferencija",
-        "Promotivni video ili reklama",
-        "Glazbeni spot",
-        "Dokumentarac",
-        "Zračne snimke (dron)",
+        "Reels / društvene mreže",
+        "Event / konferencija",
+        "Produkcija i montaža",
+        "Snimanje dronom",
+        "Postprodukcija",
         "Drugo",
       ],
     },
@@ -140,7 +131,7 @@ export const translations = {
     meta: {
       title: "Videon — Video Production in Zagreb, Croatia",
       description:
-        "Videon is a video production company in Zagreb, Croatia: event and conference filming, commercials, music videos, documentaries and drone footage. Get a quote.",
+        "Videon is a video production company in Zagreb, Croatia: Reels for social media, event and conference filming, production and editing, drone filming and post-production. Get a quote.",
       ogLocale: "en_GB",
     },
 
@@ -168,32 +159,24 @@ export const translations = {
       sub: "High-quality video services for every occasion and need — from small projects to large productions.",
       items: [
         {
-          title: "Live events",
-          desc: "Concerts, conferences and corporate events — captured from several angles, with no second chances and no missed shots.",
+          title: "Reels",
+          desc: "Short, dynamic and eye-catching videos made for social media and modern digital communication.",
+        },
+        {
+          title: "Events",
+          desc: "Events, conferences and corporate gatherings — professionally captured with a focus on atmosphere, emotion and the key moments.",
         },
         {
           title: "Production and editing",
-          desc: "From the first clapperboard to the final cut — the whole process under one roof.",
+          desc: "From the first idea to the finished video — full production, filming and editing in one place.",
         },
         {
-          title: "Adverts",
-          desc: "Content that carries your brand and turns viewers into clients.",
-        },
-        {
-          title: "Music videos",
-          desc: "A visual identity for your track, with a feel for rhythm and story.",
-        },
-        {
-          title: "Documentaries",
-          desc: "Deep stories told patiently, with respect for the real people in them.",
-        },
-        {
-          title: "Aerial footage",
-          desc: "A view from above that adds scale and drama to any production.",
+          title: "Drone filming",
+          desc: "Striking aerial perspectives that give every project an extra dimension and visual appeal.",
         },
         {
           title: "Post-production",
-          desc: "Colour grading, sound design and effects — the final layer that turns footage into film.",
+          desc: "Professional colour grading, sound editing and visual effects that round off the final look of the video.",
         },
       ],
     },
@@ -214,9 +197,8 @@ export const translations = {
       eyebrow: "Profile",
       title: "About us",
       sub: "Who we are, how we work, and why every frame matters to us.",
-      p1: "<strong>Videon</strong> is a specialist video production business providing high-quality video services for a wide range of occasions and needs. Our team of professionals uses the latest technology and creative methods to capture important moments with outstanding precision and aesthetics.",
-      p2: "Whether you need filming for a corporate event, a concert, a music video, an advert, a documentary or promotional content, we are here to create flawless visuals tailored to your requirements.",
-      p3: "We take pride in a careful approach to every project, taking our clients' specific wishes and goals into account. Our aim is to create distinctive films that tell a story, stir emotion and leave a lasting impression.",
+      p1: "<strong>VIDEON</strong> is my video production business, through which I film, edit and create video content for all kinds of purposes. From events and business gatherings to promotional videos and social media content.",
+      p2: "I approach every project individually, with a focus on a good story, a quality image and the details that make the difference. My aim is to create a video that doesn't just look good, but carries the atmosphere and emotion and leaves an impression.",
       cta: "Get in touch",
     },
 
@@ -241,11 +223,11 @@ export const translations = {
       successAgain: "Send another message",
       errorBody: "Sending failed just now. Email us directly at",
       serviceLabels: [
+        "Reels / social media",
         "Event / conference",
-        "Promo video or advert",
-        "Music video",
-        "Documentary",
-        "Aerial footage (drone)",
+        "Production and editing",
+        "Drone filming",
+        "Post-production",
         "Other",
       ],
     },

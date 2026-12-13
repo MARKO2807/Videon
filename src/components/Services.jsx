@@ -1,17 +1,9 @@
-import {
-  Radio,
-  Clapperboard,
-  Megaphone,
-  Music4,
-  Film,
-  PlaneTakeoff,
-  Wand2,
-} from "lucide-react";
+import { Smartphone, Radio, Clapperboard, PlaneTakeoff, Wand2 } from "lucide-react";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import SectionTitle from "./SectionTitle.jsx";
 import "./Services.css";
 
-const ICONS = [Radio, Clapperboard, Megaphone, Music4, Film, PlaneTakeoff, Wand2];
+const ICONS = [Smartphone, Radio, Clapperboard, PlaneTakeoff, Wand2];
 
 function ServiceCard({ Icon, title, desc, stagger }) {
   return (
@@ -31,8 +23,9 @@ export default function Services() {
   const { t } = useLang();
   const items = t.services.items;
 
-  // Same split as the reference: a row of four, then a row of three.
-  const rows = [items.slice(0, 4), items.slice(4)];
+  // A row of three, then the remaining two centred under it.
+  const FIRST_ROW = 3;
+  const rows = [items.slice(0, FIRST_ROW), items.slice(FIRST_ROW)];
 
   return (
     <section id="usluge" className="skills page-section">
@@ -50,7 +43,7 @@ export default function Services() {
               className={`skills-row-track skills-row-track--${row.length}`}
             >
               {row.map((item, i) => {
-                const index = rowIndex === 0 ? i : i + 4;
+                const index = rowIndex === 0 ? i : i + FIRST_ROW;
                 return (
                   <ServiceCard
                     key={item.title}
