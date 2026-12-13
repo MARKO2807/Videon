@@ -1,7 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { useLang } from "../i18n/LanguageContext.jsx";
-import { InstagramIcon } from "./SocialIcons.jsx";
-import { INSTAGRAM_URL } from "./Portfolio.jsx";
+import SocialLinks from "./SocialLinks.jsx";
 import HeroHUD from "./HeroHUD.jsx";
 import { INTRO_DELAY_S } from "../intro.js";
 import "./Hero.css";
@@ -50,17 +49,7 @@ export default function Hero() {
         </div>
 
         <ul className="hero-dock-social">
-          <li>
-            <a
-              className="hero-dock-social-link"
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-            >
-              <InstagramIcon />
-            </a>
-          </li>
+          <SocialLinks linkClassName="hero-dock-social-link" />
         </ul>
 
         <a className="hero-scrollhint" href="#usluge" aria-label={t.hero.scrollHint}>

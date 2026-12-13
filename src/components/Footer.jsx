@@ -1,5 +1,4 @@
-import { InstagramIcon } from "./SocialIcons.jsx";
-import { INSTAGRAM_URL } from "./Portfolio.jsx";
+import SocialLinks from "./SocialLinks.jsx";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import Wordmark from "./Wordmark.jsx";
 import "./Footer.css";
@@ -28,17 +27,9 @@ export default function Footer() {
             ))}
           </ul>
 
-          <div className="site-footer-social">
-            <a
-              className="site-footer-social-link"
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-            >
-              <InstagramIcon />
-            </a>
-          </div>
+          <ul className="site-footer-social">
+            <SocialLinks linkClassName="site-footer-social-link" />
+          </ul>
         </div>
 
         <div className="site-footer-contact">

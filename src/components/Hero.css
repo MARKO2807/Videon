@@ -252,25 +252,6 @@
   list-style: none;
 }
 
-.hero-dock-social-link {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 10px;
-  color: var(--neon-bright);
-  background: #00000059;
-  border: 2.5px solid rgb(var(--neon-rgb) / 0.35);
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, border-color 0.25s ease,
-    color 0.25s ease;
-}
-
-.hero-dock-social-link:hover {
-  color: var(--text);
-  border-color: var(--neon-bright);
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 0 26px rgb(var(--neon-rgb) / 0.35);
-}
 
 .hero-scrollhint {
   position: relative;

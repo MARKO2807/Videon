@@ -53,23 +53,9 @@
 .site-footer-social {
   display: flex;
   gap: 0.6rem;
-}
-
-.site-footer-social-link {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgb(var(--neon-rgb) / 0.35);
-  color: var(--neon-bright);
-  transition: background 0.25s ease, transform 0.3s var(--ease-out), box-shadow 0.35s ease;
-}
-
-.site-footer-social-link:hover {
-  background: rgb(var(--neon-rgb) / 0.12);
-  transform: translateY(-3px);
-  box-shadow: 0 0 22px rgb(var(--neon-rgb) / 0.25);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .site-footer-contact {
