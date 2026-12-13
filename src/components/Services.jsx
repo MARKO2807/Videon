@@ -1,9 +1,11 @@
-import { Smartphone, Radio, Clapperboard, PlaneTakeoff, Wand2 } from "lucide-react";
+import { Smartphone, PartyPopper, Clapperboard, Drone, SlidersHorizontal } from "lucide-react";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import SectionTitle from "./SectionTitle.jsx";
 import "./Services.css";
 
-const ICONS = [Smartphone, Radio, Clapperboard, PlaneTakeoff, Wand2];
+// One per service, in the same order as t.services.items: Reels, Events,
+// Production and editing, Drone filming, Post-production.
+const ICONS = [Smartphone, PartyPopper, Clapperboard, Drone, SlidersHorizontal];
 
 function ServiceCard({ Icon, title, desc, stagger }) {
   return (
